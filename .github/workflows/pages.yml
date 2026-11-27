@@ -80,7 +80,8 @@ jobs:
           node --check src/audio/motor-caminhao.js
           node --check src/vozes.js
           node --check src/municipal.js
-          node --test qa/sons-personagens.test.mjs qa/pia-caminhao.test.mjs qa/pato-mil-grau.test.mjs
+          test -s src/lutadores/piacaminhao/vozes/ataque.mp3
+          node --test qa/sons-personagens.test.mjs qa/pia-caminhao.test.mjs qa/pato-mil-grau.test.mjs qa/pia-fala.test.mjs
       - name: Preparar arquivos estáticos
         run: |
           mkdir -p _site
