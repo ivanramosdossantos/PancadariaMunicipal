@@ -548,3 +548,7 @@ time{align-self:start;border:1px solid var(--pm-line);padding:3px 6px;background
   #duelo .comandos-movimento,#duelo .comandos-acoes{width:clamp(110px,18vw,145px)}
   #duelo .arena{width:min(calc((100svh - 49px)*1146/672),calc(100vw - 235px));max-width:calc(100% - 218px)}
 }
+
+/* Apenas homologação: sinalização do ambiente e bloqueio de pagamentos/indicações. */
+body::after{content:"HOMOLOGAÇÃO · JOGO EM TESTE · PIX DESATIVADO";position:fixed;left:50%;bottom:2px;transform:translateX(-50%);z-index:9999;pointer-events:none;background:#f4c86c;color:#101827;padding:4px 10px;border-radius:6px;font:700 10px/1.25 system-ui,sans-serif;text-align:center;max-width:96vw;white-space:nowrap;box-shadow:0 2px 8px #0008}
+#indicacao,#apoio,[data-menu="indicacao"],[data-menu="apoio"],#apoiar-apos-duelo{display:none!important}
