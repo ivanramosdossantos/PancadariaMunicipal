@@ -86,6 +86,9 @@ jobs:
             if [ -f artes-pancadaria.zip ]; then
               unzip -oq artes-pancadaria.zip -d .
             fi
+            node skills/verificar-pacote.mjs lutador src/lutadores/piacaminhao
+            node --test qa/pia-caminhao.test.mjs
+            node --check src/audio/motor-caminhao.js
           )
           mkdir -p _site/homologacao
           cp .homologacao-source/index.html .homologacao-source/estilo.css .homologacao-source/matriz.svg _site/homologacao/
