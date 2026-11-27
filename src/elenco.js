@@ -1,6 +1,6 @@
 import { FighterState } from './constants/fighter.js';
 import { Ken, Ryu } from './entitites/fighters/index.js';
-import { GroundVehicle, LungeSpecial, WaveSpecial, GravelCandySpecial } from './especiais.js?v=brita-v1';
+import { GroundVehicle, LungeSpecial, WaveSpecial, GravelCandySpecial } from './especiais.js?v=pia-caminhao-v1';
 
 export const elenco = [
   {
