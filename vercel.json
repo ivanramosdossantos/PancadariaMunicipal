@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "mkdir -p _site && unzip -oq artes-pancadaria.zip -d . && cp index.html estilo.css matriz.svg _site/ && cp -R src design _site/ && if [ -d assets ]; then cp -R assets _site/; fi",
+  "outputDirectory": "_site",
+  "cleanUrls": false
+}
