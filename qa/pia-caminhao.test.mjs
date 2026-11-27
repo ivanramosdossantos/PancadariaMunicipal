@@ -52,7 +52,7 @@ test('Comboio é desenhado, acelera com som próprio e mantém colisões do moto
   assert.match(main, /tocarMotorCaminhao\(audio\)/);
   assert.match(read('src/audio/motor-caminhao.js'), /createOscillator/);
   assert.match(main, /arte-lutador.js\?v=pia-caminhao-v1/);
-  assert.match(html, /municipal.js\?v=pia-caminhao-v1/);
+  assert.match(html, /municipal.js\\?v=sons-arcade-v1/);
 });
 
 test('Homologação não envia indicações ao Google Sheets', () => {
