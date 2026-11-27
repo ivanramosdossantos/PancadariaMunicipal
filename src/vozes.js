@@ -1,3 +1,5 @@
+import { tocarSomArcade } from './audio/sons-personagens.js?v=arcade-personagens-v1';
+
 const momentos = ['selecao', 'especial', 'vitoria'];
 const versao = new URL(import.meta.url).search;
 
@@ -7,6 +9,7 @@ export function criarVozes(audio, reduzirMusica) {
   volume.gain.value = .8;
   volume.connect(audio.destination);
   let fonte;
+  let somGerado;
   let pedido = 0;
 
   function carregar(perfil, momento) {
@@ -31,6 +34,11 @@ export function criarVozes(audio, reduzirMusica) {
 
   function parar() {
     pedido++;
+    if (somGerado) {
+      somGerado.parar();
+      somGerado = null;
+      reduzirMusica(false);
+    }
     if (!fonte) return;
     fonte.onended = null;
     fonte.stop();
@@ -41,11 +49,25 @@ export function criarVozes(audio, reduzirMusica) {
 
   return {
     preparar(perfil) {
-      if (perfil.voz) for (const momento of momentos) carregar(perfil, momento);
+      if (perfil.voz && !perfil.somArcade) for (const momento of momentos) carregar(perfil, momento);
     },
     async tocar(perfil, momento, atraso = 0) {
-      if (!perfil.voz) return;
+      if (!perfil.voz && !perfil.somArcade) return;
       parar();
+      if (perfil.somArcade) {
+        let tocando;
+        tocando = tocarSomArcade(audio, perfil.id, momento, atraso, () => {
+          if (somGerado === tocando) {
+            somGerado = null;
+            reduzirMusica(false);
+          }
+        });
+        if (tocando) {
+          somGerado = tocando;
+          reduzirMusica(true);
+        }
+        return;
+      }
       const atual = pedido;
       const buffer = await carregar(perfil, momento);
       if (!buffer || pedido !== atual) return;
