@@ -46,7 +46,7 @@ test('Pato Mil Grau e Pia dos Caminhao têm sons de seleção, especial e vitór
   for (const id of ['patomilgrau', 'piacaminhao']) {
     if (elenco.includes("id: '" + id + "'")) {
       const bloco = elenco.slice(elenco.indexOf("id: '" + id + "'"));
-      assert.match(bloco.slice(0, 600), /voz: true, somArcade: true/);
+      assert.match(bloco.slice(0, 600), /voz: true, somArcade: false/);
     }
     for (const momento of ['selecao', 'especial', 'vitoria']) {
       const audio = new ContextoAudio();
