@@ -1,0 +1,312 @@
+{
+  "versao": 1,
+  "id": "piacaminhao",
+  "nome": "Piá dos Caminhão",
+  "cidade": "Pato Branco",
+  "descricao": "Sempre com o boné para trás, comanda um comboio de caminhõezinhos amarrados.",
+  "bordao": "Ó o comboio vindo!",
+  "escala": 0.37,
+  "normal": {
+    "nome": "Soco de Rodagem",
+    "efeito": "Soco curto com o braço estendido e recuperação visível."
+  },
+  "especial": {
+    "nome": "Comboio Mil Grau",
+    "efeito": "Empurra três caminhões amarrados, com som de motor diesel acelerando e rastro de fumaça.",
+    "contraJogo": "Pule sobre os caminhões ou defenda o primeiro contato.",
+    "recargaMs": 3600,
+    "dano": 27,
+    "impactos": 1
+  },
+  "animacoes": {
+    "parado": [
+      {
+        "x": 0,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 230
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 230
+      }
+    ],
+    "andar": [
+      {
+        "x": 640,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 115
+      },
+      {
+        "x": 960,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 115
+      }
+    ],
+    "pular": [
+      {
+        "x": 320,
+        "y": 348,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 110
+      },
+      {
+        "x": 320,
+        "y": 348,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 210
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 75
+      }
+    ],
+    "defender": [
+      {
+        "x": 0,
+        "y": 348,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 220
+      }
+    ],
+    "normal": [
+      {
+        "x": 0,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 90
+      },
+      {
+        "x": 640,
+        "y": 348,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 105,
+        "contato": true
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 130
+      }
+    ],
+    "especial": [
+      {
+        "x": 0,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 120
+      },
+      {
+        "x": 0,
+        "y": 696,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 190
+      },
+      {
+        "x": 0,
+        "y": 696,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 180,
+        "contato": true
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 120
+      }
+    ],
+    "atingido": [
+      {
+        "x": 320,
+        "y": 696,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 140
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 90
+      }
+    ],
+    "queda": [
+      {
+        "x": 320,
+        "y": 696,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 100
+      },
+      {
+        "x": 960,
+        "y": 696,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 240
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 160
+      }
+    ],
+    "nocaute": [
+      {
+        "x": 960,
+        "y": 696,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 350
+      }
+    ],
+    "vitoria": [
+      {
+        "x": 640,
+        "y": 696,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 230
+      },
+      {
+        "x": 640,
+        "y": 696,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 230
+      }
+    ],
+    "rasteira": [
+      {
+        "x": 0,
+        "y": 348,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 120
+      },
+      {
+        "x": 960,
+        "y": 348,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 115,
+        "contato": true
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 95
+      }
+    ],
+    "aereo": [
+      {
+        "x": 320,
+        "y": 348,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 100
+      },
+      {
+        "x": 960,
+        "y": 348,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 115,
+        "contato": true
+      },
+      {
+        "x": 320,
+        "y": 348,
+        "largura": 320,
+        "altura": 348,
+        "pivoX": 160,
+        "pivoY": 342,
+        "duracaoMs": 100
+      }
+    ]
+  }
+}
