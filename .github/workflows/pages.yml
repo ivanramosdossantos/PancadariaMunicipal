@@ -60,8 +60,12 @@ jobs:
           node --check src/apoio-pix.js
           node skills/verificar-pacote.mjs lutador src/lutadores/desastroso
           node skills/verificar-pacote.mjs lutador src/lutadores/patomilgrau
-          node --test qa/pato-mil-grau.test.mjs qa/sons-personagens.test.mjs qa/vozes-naturais.test.mjs
+          node skills/verificar-pacote.mjs lutador src/lutadores/piacaminhao
+          for voz in selecao especial vitoria ataque; do test -s "src/lutadores/piacaminhao/vozes/$voz.mp3"; done
+          grep -Fq '"bordao": "Piá do dianho!"' src/lutadores/piacaminhao/ficha.json
+          node --test qa/pato-mil-grau.test.mjs qa/sons-personagens.test.mjs qa/vozes-naturais.test.mjs qa/pia-caminhao.test.mjs qa/pia-fala.test.mjs
           node --check src/audio/sons-personagens.js
+          node --check src/audio/motor-caminhao.js
           node --check src/municipal.js
           node --check src/patrocinios.js
           node --check src/especiais.js

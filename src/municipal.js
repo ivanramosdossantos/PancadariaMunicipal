@@ -1,14 +1,15 @@
-import { BattleScene } from './scenes/BattleScene.js?v=brita-v1';
+import { BattleScene } from './scenes/BattleScene.js?v=pia-fala-v1';
 import { Control } from './constants/controls.js';
 import { FRAME_TIME, VICTORY_MS } from './constants/game.js?v=arcade-v1';
 import { SCENE_WIDTH, SCENE_HEIGHT } from './constants/stage.js';
-import { elenco } from './elenco.js?v=vozes-naturais-v1';
+import { elenco } from './elenco.js?v=pia-lancamento-v1';
 import { arenas } from './arenas.js?v=desastroso-v1';
-import { carregarArteLutador, desenharArteSelecao, desenharSprite } from './arte-lutador.js?v=pato-mil-grau-v2';
+import { carregarArteLutador, desenharArteSelecao, desenharSprite } from './arte-lutador.js?v=pia-caminhao-v1';
 import { drawFighter } from './arte.js?v=pixel-real-v3';
 import { drawPackPortrait, drawPackSelection, artDiagnostics } from './arte-pacotes.js?v=pixel-real-v3';
 import { criarMusicaDeArena } from './musica.js?v=vozes-v1';
-import { criarVozes } from './vozes.js?v=vozes-naturais-v1';
+import { criarVozes } from './vozes.js?v=pia-lancamento-v1';
+import { tocarMotorCaminhao } from './audio/motor-caminhao.js?v=pia-v1';
 import { configurarIndicacoes } from './indicacoes.js?v=desastroso-v1';
 
 const $ = id => document.getElementById(id);
@@ -81,6 +82,7 @@ let last = null;
 let audio;
 let musica;
 let vozes;
+let ultimaFalaPia = -Infinity;
 let musicaLigada = true;
 let selectionStep = 0;
 let selectedArena = null;
@@ -104,7 +106,20 @@ function unlockAudio() {
   audio.resume().catch(() => {});
 }
 
+function falarPia(perfil, forcar = false) {
+  if (perfil?.id !== 'piacaminhao' || audio?.state !== 'running') return;
+  const agora = performance.now();
+  if (!forcar && agora - ultimaFalaPia < 2700) return;
+  ultimaFalaPia = agora;
+  vozes?.tocar(perfil, 'ataque');
+}
+
 function playSound(kind, perfil) {
+  if (kind === 'swing') falarPia(perfil);
+  if (kind === 'piacaminhao' && tocarMotorCaminhao(audio)) {
+    falarPia(perfil, true);
+    return;
+  }
   if (kind === 'patomilgrau' && audio?.state === 'running') {
     vozes?.tocar(perfil, 'especial');
     return;
@@ -128,7 +143,7 @@ function playSound(kind, perfil) {
     return;
   }
   if (audio?.state !== 'running') return;
-  if (perfil) vozes.tocar(perfil, 'especial');
+  if (perfil && kind !== 'swing') vozes.tocar(perfil, 'especial');
   const tones = {
     prefeito: [150, 113, 68], pagodeiro: [392, 494, 587, 659],
     periquito: [1300, 1040], gladiador: [105, 175], oaa: [185, 155, 112], patinho: [310, 365], patomilgrau: [230, 320, 410],
