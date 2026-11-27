@@ -240,7 +240,7 @@ export class BattleScene {
       fighter.attackStruck = false;
       fighter.changeState(FighterState.SWEEP, time);
       fighter.queued = null;
-      this.sound('swing');
+      this.sound('swing', fighter.profile);
     } else if (fighter.queued && !sweep && !fighter.guarding) {
       const command = fighter.queued.action;
       if (groundedActions.includes(fighter.currentState) && !movement.has(Control.UP)) {
@@ -254,13 +254,13 @@ export class BattleScene {
             fighter.specialReady = now + fighter.profile.recarga;
             this.caption = { text: fighter.profile.especial, until: now + 1250 };
           } else {
-            this.sound('swing');
+            this.sound('swing', fighter.profile);
           }
         }
       } else if (command === 'normal' && airborne.includes(fighter.currentState) && !fighter.airStrike) {
         fighter.airStrike = { start: now, hit: false };
         fighter.queued = null;
-        this.sound('swing');
+        this.sound('swing', fighter.profile);
       }
     }
     fighter.update(time, this.camera);
