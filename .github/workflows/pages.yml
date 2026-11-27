@@ -60,7 +60,7 @@ jobs:
           node --check src/apoio-pix.js
           node skills/verificar-pacote.mjs lutador src/lutadores/desastroso
           node skills/verificar-pacote.mjs lutador src/lutadores/patomilgrau
-          node --test qa/pato-mil-grau.test.mjs qa/sons-personagens.test.mjs
+          node --test qa/pato-mil-grau.test.mjs qa/sons-personagens.test.mjs qa/vozes-naturais.test.mjs
           node --check src/audio/sons-personagens.js
           node --check src/municipal.js
           node --check src/patrocinios.js
@@ -82,7 +82,7 @@ jobs:
           node --check src/municipal.js
           test -s src/lutadores/piacaminhao/vozes/ataque.mp3
           grep -Fq '"bordao": "Piá do dianho!"' src/lutadores/piacaminhao/ficha.json
-          node --test qa/sons-personagens.test.mjs qa/pia-caminhao.test.mjs qa/pato-mil-grau.test.mjs qa/pia-fala.test.mjs
+          node --test qa/sons-personagens.test.mjs qa/pia-caminhao.test.mjs qa/pato-mil-grau.test.mjs qa/pia-fala.test.mjs qa/vozes-naturais.test.mjs
       - name: Preparar arquivos estáticos
         run: |
           mkdir -p _site
