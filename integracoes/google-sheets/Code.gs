@@ -1,4 +1,9 @@
-const ORIGENS = ['https://ivanramosdossantos.github.io', 'http://127.0.0.1:18765'];
+const ORIGENS = [
+  'https://pancadariamunicipal.com.br',
+  'https://www.pancadariamunicipal.com.br',
+  'https://ivanramosdossantos.github.io',
+  'http://127.0.0.1:18765',
+];
 const CABECALHO = ['Protocolo', 'Recebida em', 'Lutador', 'Cidade', 'Golpe especial', 'Curadoria', 'Pix', 'Número da indicação'];
 const COLUNA_NUMERO = CABECALHO.length;
 
