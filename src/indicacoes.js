@@ -1,6 +1,7 @@
 import { codigoPix, copiarPix } from './pix/codigo.js?v=arcade-mobile-v1';
 
-const DESTINO = 'https://script.google.com/macros/s/AKfycbzg_vyxjOI59Rpb0ktjjowAkDwO-tmz1wO4r6UeNus7gcfT7riivB_0fs9ghfn28ImG/exec';
+// Ambiente de homologação: nunca enviar indicações à planilha real.
+const DESTINO = '';
 
 export function configurarIndicacoes(formulario, botao, status, painelPix, destino = DESTINO) {
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(destino)) return;
