@@ -17,9 +17,68 @@ export function hitArea(fighter, box, time, strength, damage, direction) {
   return false;
 }
 
+// O especial do Piá usa três caminhõezinhos unidos por cabos, não veículos de tamanho real.
+// Posição e colisão permanecem sob responsabilidade do motor GroundVehicle.
+function desenharComboio(context, x, y, direction, phase) {
+  context.save();
+  context.translate(Math.round(x), Math.round(y));
+  context.scale(direction, 1);
+  context.imageSmoothingEnabled = false;
+
+  const colors = ['#cc4938', '#dad8ca', '#4174af'];
+  const pulse = Math.sin(phase * 0.9);
+  // Fumaça de escapamento do primeiro caminhão (simulada; sem imagens externas).
+  context.fillStyle = '#96a0ac';
+  context.globalAlpha = 0.42;
+  for (let i = 0; i < 4; i++) {
+    const bx = -4 - i * 10 - phase * 0.45 % 8;
+    const by = -31 - i * 8 + Math.sin(phase + i) * 2;
+    context.fillRect(Math.round(bx), Math.round(by), 9 + i * 2, 5 + i * 2);
+  }
+  context.globalAlpha = 1;
+
+  for (let i = 2; i >= 0; i--) {
+    const offset = -i * 48;
+    // Cordas entre os caminhões devem continuar visíveis durante o movimento.
+    if (i < 2) {
+      context.strokeStyle = '#f0ca6a';
+      context.lineWidth = 2;
+      context.beginPath();
+      context.moveTo(offset - 22, -10);
+      context.lineTo(offset - 25, -9 + pulse);
+      context.stroke();
+    }
+    context.save();
+    context.translate(offset, Math.round(Math.sin(phase + i) * 1.3));
+    context.fillStyle = '#1b2233';
+    context.fillRect(-24, -8, 46, 6);
+    context.fillStyle = colors[i];
+    context.fillRect(-23, -31, 28, 23);
+    context.fillRect(5, -23, 18, 15);
+    context.fillStyle = '#1e344d';
+    context.fillRect(9, -20, 10, 8);
+    context.fillStyle = '#f8db85';
+    context.fillRect(19, -12, 4, 3);
+    context.fillStyle = '#e3eaf1';
+    context.fillRect(-20, -27, 21, 3);
+    context.fillStyle = '#0c1623';
+    for (const wheel of [-12, 13]) {
+      context.beginPath();
+      context.arc(wheel, -6, 5.5, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = '#a9b4c8';
+      context.fillRect(wheel - 2, -8, 4, 4);
+      context.fillStyle = '#0c1623';
+    }
+    context.restore();
+  }
+  context.restore();
+}
+
 const vehicles = {
   asfalto: { speed: 224, height: 48, reach: 35, damage: 34, life: 2, draw: drawRoller },
   fiscalizacao: { speed: 335, height: 28, reach: 24, damage: 23, life: 1.45, draw: drawParkingCart },
+  comboio: { speed: 290, height: 36, reach: 25, damage: 27, life: 1.32, draw: desenharComboio },
 };
 
 export class GravelCandySpecial {
