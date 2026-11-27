@@ -52,5 +52,5 @@ test('Capa, Pix, doações e controles mobile preservados', () => {
   assert.match(html,/id="apoiar-apos-duelo"/);
   assert.match(html,/data-key="ArrowLeft"/);
   assert.match(html,/data-key="KeyX"/);
-  assert.match(html,/src\/municipal.js\?v=pato-mil-grau-v2/);
+  assert.match(html,/src\/municipal\.js\?v=sons-arcade-v1/);
 });
