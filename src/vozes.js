@@ -50,11 +50,14 @@ export function criarVozes(audio, reduzirMusica) {
   return {
     preparar(perfil) {
       if (perfil.voz && !perfil.somArcade) for (const momento of momentos) carregar(perfil, momento);
+      // A frase do Piá é áudio falado; o restante são efeitos arcade sintetizados.
+      if (perfil.id === 'piacaminhao' && perfil.voz) carregar(perfil, 'ataque');
     },
     async tocar(perfil, momento, atraso = 0) {
       if (!perfil.voz && !perfil.somArcade) return;
       parar();
-      if (perfil.somArcade) {
+      if (momento === 'ataque' && perfil.id !== 'piacaminhao') return;
+      if (perfil.somArcade && momento !== 'ataque') {
         let tocando;
         tocando = tocarSomArcade(audio, perfil.id, momento, atraso, () => {
           if (somGerado === tocando) {
