@@ -54,7 +54,7 @@ export const elenco = [
     id: 'patomilgrau', nome: 'Pato Mil Grau', normal: 'Tapão de Asa',
     estadoNormal: FighterState.MEDIUM_PUNCH, especial: 'Bicada Mil Grau',
     descricao: 'Ajeita o terno, ameaça o rival e dispara uma bicada em alta velocidade. Defenda ou recue.',
-    base: Ken, efeito: LungeSpecial, recarga: 3200, pacoteArte: true, voz: true, somArcade: true,
+    base: Ken, efeito: LungeSpecial, recarga: 3200, pacoteArte: true, voz: true, somArcade: false,
     investida: { delay: 0.12, speed: 310, duration: 0.29, damage: 27, tint: '#ffc94c' },
     color: '#24232c', deep: '#101015', shine: '#e9b950', skin: '#f9e9d4',
     alternativa: { color: '#5a4d63', deep: '#22202c', shine: '#ffd178' },
@@ -63,7 +63,7 @@ export const elenco = [
     id: 'piacaminhao', nome: 'Piá dos Caminhão', normal: 'Soco de Rodagem',
     estadoNormal: FighterState.MEDIUM_PUNCH, especial: 'Comboio Mil Grau',
     descricao: 'Acelera três caminhõezinhos amarrados num comboio. Defenda ou pule para escapar.',
-    base: Ken, efeito: GroundVehicle, recarga: 3600, veiculo: 'comboio', pacoteArte: true, voz: true, somArcade: true,
+    base: Ken, efeito: GroundVehicle, recarga: 3600, veiculo: 'comboio', pacoteArte: true, voz: true, somArcade: false,
     color: '#292a42', deep: '#161729', shine: '#68b8e9', skin: '#d6a27b',
   },
   {
