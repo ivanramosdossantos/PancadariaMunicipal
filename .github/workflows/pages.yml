@@ -2,7 +2,7 @@ name: Publicar Pancadaria Municipal no GitHub Pages
 
 on:
   push:
-    branches: [motor-combate]
+    branches: [motor-combate, homologacao-pia-dos-caminhao]
   workflow_dispatch:
 
 permissions:
@@ -20,8 +20,15 @@ jobs:
     outputs:
       artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
-      - name: Checkout motor-combate
+      - name: Checkout da producao oficial
         uses: actions/checkout@v4
+        with:
+          ref: motor-combate
+      - name: Checkout da homologacao isolada
+        uses: actions/checkout@v4
+        with:
+          ref: homologacao-pia-dos-caminhao
+          path: .homologacao-source
       - name: Extrair pacote de artes, quando presente
         run: |
           if [ -f artes-pancadaria.zip ]; then
@@ -72,6 +79,24 @@ jobs:
           cp -R src design _site/
           if [ -d assets ]; then cp -R assets _site/; fi
           : > _site/.nojekyll
+      - name: Montar a homologacao em /homologacao sem substituir a producao
+        run: |
+          (
+            cd .homologacao-source
+            if [ -f artes-pancadaria.zip ]; then
+              unzip -oq artes-pancadaria.zip -d .
+            fi
+          )
+          mkdir -p _site/homologacao
+          cp .homologacao-source/index.html .homologacao-source/estilo.css .homologacao-source/matriz.svg _site/homologacao/
+          cp -R .homologacao-source/src .homologacao-source/design _site/homologacao/
+          if [ -d .homologacao-source/assets ]; then
+            cp -R .homologacao-source/assets _site/homologacao/
+          fi
+          cmp index.html _site/index.html
+          test -s _site/homologacao/index.html
+          test -s _site/homologacao/src/municipal.js
+          grep -q 'HOMOLOGAÇÃO' _site/homologacao/index.html
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
       - name: Enviar artefato
