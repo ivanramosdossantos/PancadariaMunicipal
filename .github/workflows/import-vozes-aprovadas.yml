@@ -1,0 +1,64 @@
+name: Importar vozes originais aprovadas (execucao unica)
+on:
+  push:
+    branches: [homologacao-pia-dos-caminhao]
+    paths: ['.github/workflows/import-vozes-aprovadas.yml']
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: homologacao-pia-dos-caminhao
+          persist-credentials: true
+      - name: Baixar gravacoes autorizadas ElevenLabs
+        env:
+          PATO_AUDIO_URL: 'https://elevenlabsusercontent.com/database/workspace/441054a4a05246109fe7f3937398fae0/content_generation/kLDeGk2qhLialKAMLOFA/siQXX9KiHMmGRmyV6OGj/content.mp3?Expires=1795816800&KeyName=assets-cdn-key-1&Signature=kMWudeRPJKtiV418EXowpyHF6TY='
+          PIA_AUDIO_URL: 'https://elevenlabsusercontent.com/database/workspace/441054a4a05246109fe7f3937398fae0/content_generation/YpJqpHGrz0MEWHbFjhFA/ytf183OExuHJoKFxQTGX/content.mp3?Expires=1795816800&KeyName=assets-cdn-key-1&Signature=stW6yqEqhCeR8Qaq3YeRinE3G4M='
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 "$PATO_AUDIO_URL" -o /tmp/pato.mp3
+          curl -fLsS --retry 3 "$PIA_AUDIO_URL" -o /tmp/pia.mp3
+          test "$(stat -c%s /tmp/pato.mp3)" -gt 3000
+          test "$(stat -c%s /tmp/pia.mp3)" -gt 3000
+      - name: Recortar tres falas por personagem usando as pausas naturais
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, pathlib
+          for character in ('pato','pia'):
+              src = pathlib.Path('/tmp/'+character+'.mp3')
+              duration = float(subprocess.check_output(
+                  ['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(src)],
+                  text=True).strip())
+              log = subprocess.run(
+                  ['ffmpeg','-hide_banner','-i',str(src),'-af','silencedetect=noise=-36dB:d=0.27','-f','null','-'],
+                  capture_output=True,text=True,check=False)
+              starts = [float(v) for v in re.findall(r'silence_start: ([0-9.]+)', log.stderr)]
+              ends = [float(v) for v in re.findall(r'silence_end: ([0-9.]+)', log.stderr)]
+              gaps = sorted([(b-a,a,b) for a,b in zip(starts,ends) if a>0.35 and b<duration-0.35],reverse=True)
+              if len(gaps)<2:
+                  raise SystemExit(f'Insufficient pause gaps for {character}: {gaps} (duration={duration})')
+              splits = sorted([(a+b)/2 for _,a,b in gaps[:2]])
+              print(character, 'duration',round(duration,2), 'cuts',splits)
+              boundaries = [0,*splits,duration]
+              for name, start, end in zip(('selecao','especial','vitoria'),boundaries[:-1],boundaries[1:]):
+                  folder = 'patomilgrau' if character=='pato' else 'piacaminhao'
+                  out = pathlib.Path('src/lutadores')/folder/'vozes'/(name+'.mp3')
+                  out.parent.mkdir(exist_ok=True,parents=True)
+                  subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y',
+                      '-ss',str(start),'-to',str(end),'-i',str(src),
+                      '-ac','1','-ar','24000','-q:a','3',str(out)], check=True)
+                  if out.stat().st_size < 500:
+                      raise SystemExit(f'Arquivo vazio: {out}')
+                  print(out, out.stat().st_size)
+          PY
+      - name: Registrar gravacoes nos assets da homologacao
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/lutadores/patomilgrau/vozes src/lutadores/piacaminhao/vozes
+          git commit -m "feat(audio): add six natural character voice clips"
+          git push origin HEAD:homologacao-pia-dos-caminhao
