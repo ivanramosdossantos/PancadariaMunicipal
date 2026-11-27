@@ -29,5 +29,5 @@ test('É um recurso de homologação, sem mexer no elenco oficial', () => {
   const main = read('src/municipal.js');
   const html = read('index.html');
   assert.match(main, /if \(perfil && kind !== 'swing'\) vozes\.tocar\(perfil, 'especial'\)/);
-  assert.match(html, /municipal\.js\?v=pia-fala-v1/);
+  assert.match(html, /municipal\.js\?v=vozes-naturais-v1/);
 });
