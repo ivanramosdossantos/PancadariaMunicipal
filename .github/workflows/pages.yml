@@ -2,7 +2,7 @@ name: Publicar Pancadaria Municipal no GitHub Pages
 
 on:
   push:
-    branches: [motor-combate, homologacao-pia-dos-caminhao]
+    branches: [motor-combate]
   workflow_dispatch:
 
 permissions:
