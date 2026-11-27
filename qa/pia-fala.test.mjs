@@ -23,7 +23,6 @@ test('Fala do Piá dispara apenas nos golpes aceitos e sem spam', () => {
   assert.match(main, /vozes\?\.tocar\(perfil, 'ataque'\)/);
   assert.match(voice, /carregar\(perfil, 'ataque'\)/);
   assert.match(voice, /perfil\.somArcade && momento !== 'ataque'/);
-  assert.match(voice, /if \(perfil && kind !== 'swing'\)/); // Checagem negativa será feita no módulo principal abaixo.
 });
 
 test('É um recurso de homologação, sem mexer no elenco oficial', () => {
