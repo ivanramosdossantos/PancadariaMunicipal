@@ -60,6 +60,13 @@ export const elenco = [
     alternativa: { color: '#5a4d63', deep: '#22202c', shine: '#ffd178' },
   },
   {
+    id: 'piacaminhao', nome: 'Piá dos Caminhão', normal: 'Soco de Rodagem',
+    estadoNormal: FighterState.MEDIUM_PUNCH, especial: 'Comboio Mil Grau',
+    descricao: 'Acelera três caminhõezinhos amarrados num comboio. Defenda ou pule para escapar.',
+    base: Ken, efeito: GroundVehicle, recarga: 3600, veiculo: 'comboio', pacoteArte: true, voz: false,
+    color: '#292a42', deep: '#161729', shine: '#68b8e9', skin: '#d6a27b',
+  },
+  {
     id: 'desastroso', oculto: true, nome: 'O Desastroso', normal: 'Tapão Sem Querer',
     estadoNormal: FighterState.MEDIUM_PUNCH, especial: 'Balinha de Brita',
     descricao: 'Arremessa três balinhas de brita em arco na direção da cabeça do rival. Defenda ou pule para escapar.',
